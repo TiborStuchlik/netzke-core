@@ -753,7 +753,7 @@ Ext.define("Netzke.Base", {
     subscribe: function ( name, fn, start) {
         var parent = start ? start : this.netzkeGetParentComponent();
         while (parent) {
-            //test git for test instance
+            //test git for test instance new
             //console.log("go to root and publish:", parent.name)
             if (parent.tybSubscriber) {
                 parent.tybSubscriber( name, fn, this)
