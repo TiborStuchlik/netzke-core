@@ -119,7 +119,7 @@ module Netzke
       config.merge! @dbconf.post_config
 
       if config.is_user_save
-        uc = $CU.get_config( 'components', @path)
+        uc = Current.user.get_config( 'components', @path)
         config.merge! uc
       end
 
@@ -171,7 +171,7 @@ module Netzke
 
     #by tyb - user setting
     endpoint :user_save do | w, h |
-      $CU.save_config( 'components', path, { width: w, height: h} )
+      Current.user.save_config( 'components', path, { width: w, height: h} )
     end
 
     private
