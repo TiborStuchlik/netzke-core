@@ -162,7 +162,7 @@ module Netzke::Core
 
       if action_name = action_name_if_action(item)
         action_config = actions[action_name]
-        if action_config[:excluded]
+        if action_config && action_config[:excluded]
           {excluded: true}
         else
           {action: action_name.to_s.camelize(:lower)}
