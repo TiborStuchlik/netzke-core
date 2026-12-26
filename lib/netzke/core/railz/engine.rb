@@ -12,7 +12,7 @@ module Netzke
 
       config.after_initialize do |app|
         if Netzke::Core.with_icons.nil?
-          Netzke::Core.with_icons = File.exists?("#{::Rails.root}/public#{Netzke::Core.icons_uri}")
+          Netzke::Core.with_icons = File.exist?("#{::Rails.root}/public#{Netzke::Core.icons_uri}")
         end
       end
     end

@@ -63,7 +63,7 @@ module Netzke
           response = direct_response(direct_request, invoke_endpoint(direct_request))
         end
 
-        render plain: response.to_json, layout: false
+        render plain: Netzke::Core::JsonLiteral.generate(response), layout: false
       end
 
       # On-the-fly generation of public/netzke/ext.[js|css]
@@ -124,7 +124,7 @@ module Netzke
           cmp_config[:client_config] = ActiveSupport::JSON.decode(params[:configs]).shift || {}
           component_instance = Netzke::Base.instance_by_config(cmp_config)
 
-          render plain: component_instance.invoke_endpoint(sub_components.join("__"), [params]).netzke_jsonify.to_json, layout: false
+          render plain: Netzke::Core::JsonLiteral.generate(component_instance.invoke_endpoint(sub_components.join("__"), [params]).netzke_jsonify), layout: false
         else
           render plain: { netzke_on_session_expired: [] }.to_json, layout: false
         end

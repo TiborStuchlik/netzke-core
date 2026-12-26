@@ -214,7 +214,7 @@ Netzke.cache.push('#{xtype}');
       end
 
       def properties_as_string
-        [properties.netzke_jsonify.to_json.chop].compact.join(",\n") + "}"
+        [Netzke::Core::JsonLiteral.generate(properties.netzke_jsonify).chop].compact.join(",\n") + "}"
       end
 
       # Default extended class

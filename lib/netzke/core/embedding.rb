@@ -3,7 +3,7 @@ module Netzke::Core
   module Embedding
     # Instantiating
     def js_component_instance
-      %Q{Netzke.page.#{name.to_s.camelize(:lower)} = Ext.create("#{self.class.client_class_config.class_alias}", #{js_config.netzke_jsonify.to_json});}
+      %Q{Netzke.page.#{name.to_s.camelize(:lower)} = Ext.create("#{self.class.client_class_config.class_alias}", #{Netzke::Core::JsonLiteral.generate(js_config.netzke_jsonify)});}
     end
 
     # Rendering
