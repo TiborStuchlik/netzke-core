@@ -45,7 +45,7 @@ module Netzke
 
         # Register the component in session
         session[:netzke_components] ||= {}
-        session[:netzke_components][cmp.js_id.to_sym] = config
+        session[:netzke_components][cmp.js_id.to_s] = config
 
         content_for :netzke_js_classes, raw(cmp.js_missing_code(@rendered_classes))
 
